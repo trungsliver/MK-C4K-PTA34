@@ -1,0 +1,44 @@
+Viết cấu trúc prompt đơn giản cho AI trong IDE của VScode (github copilot) nhằm xây dựng nội dung của toàn bộ ứng dụng trong 1 empty folder
+
+1. Công nghệ sử dụng
+- giao diện sử dụng PyQt6
+- python cho xử lý chức năng
+
+2. Cấu trúc folder
+- folder "images": chứa toàn bộ ảnh của cả app
+- folder "ui": chứa toàn bộ các file giao diện (đuôi .ui, dạng xml)
+- file "main.py": xử lý toàn bộ logic, chức năng
+
+3. Giao diện & Chức năng
+- Chức năng chung:
+	+ Có thanh navbar đồng bộ ở tất cả các trang để chuyển trang
+	+ mỗi giao diện là 1 main window khi làm ui, sử dụng PyQt6
+	+ trong main.py, mỗi giao diện sẽ tương ứng với 1 class
+	+ Thiết kế giao diện thân thiện, sáng tạo, phù hợp với giao diện chung của game app.
+- Trang signup.ui:
+    + các thông tin: 
+		. username: ít nhất 3 ký tự, không trùng username đã đăng ký
+		. email: đúng định dạng (dùng regex), không trùng email đã đăng ký
+		. dob: ít nhất 6 tuổi
+		. gender: comboBox
+		. password: ít nhất 6 ký tự, gồm chữ hoa, chữ thường, số (dùng regex)
+		. confirm password: trùng với password 
+		. checkbox "I agreed with Terms and Conditions": phải tick
+		. button signup: kiểm tra tất cả thông tin
+		. button chuyển sang trang login.ui
+	+ Khi ấn button signup:
+		. Thành công: lưu thông tin người dùng vào danh sách khai báo trong main.py, chuyển sang trang login.ui
+		. Thất bại: hiển thị hộp thoại thông báo chi tiết lỗi
+- Trang login.ui:
+	+  Các thông tin:
+		. email:
+		. password:
+		. button login
+		. button chuyển sang trang signup.ui
+	+ Khi ấn button login: kiểm tra thông tin người dùng nhập với data trong danh sách đã lưu
+		. Thành công: chuyển sang trang game.ui
+		. Thất bại: hiển thị hộp thoại thông báo chi tiết lỗi
+- Trang game.ui: Game đoán số
+    + Máy tính tạo số ngẫu nhiên trong khoảng người dùng nhập (mặc định là [0,100]), kiểm tra input đầu vào
+	+ Người chơi nhập dự đoán (kiểm tra input và thông báo hộp thoại, tránh crash)
+	+ Thông báo lớn hơn, nhỏ hơn hoặc chính xác (hiển thị số lần đoán).

@@ -1,0 +1,21 @@
+Phần tự luận:
+- Tạo folder tên theo cấu trúc: [TenLop]_[HoTen]_CP2
+    Ví dụ: PTA34_DucTrung_CP2
+
+- Các file cần có trong folder:
+    + main.py
+    + page1.ui
+    + page2.ui
+
+- Nội dung:
+    + main.py: xử lý sự kiện chuyển trang, thay đổi nội dung ghi chú
+    + page1.ui: 
+        . label: dùng để hiển thị nội dung ghi chú
+        . lineEdit/textEdit: nhập nội dung ghi chú mới
+        . button1: lấy nội dung từ lineEdit gán cho label
+        . button2: chuyển sang page2.ui
+    + page2.ui:
+        . button: chuyển sang page1.ui
+        . tự xây dựng thêm nội dung tùy thích (không bắt buộc)
+
+- Khi nộp bài cần nén folder lại (thành file .zip hoặc .rar)
