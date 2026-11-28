@@ -1,0 +1,158 @@
+# YÊU CẦU XÂY DỰNG ỨNG DỤNG PYQT6
+
+Bạn là một Python Developer có kinh nghiệm với PyQt6. Hãy xây dựng hoàn chỉnh một ứng dụng Game App từ đầu trong thư mục hiện tại (empty folder).
+
+## 1. Công nghệ sử dụng
+- Python: Xử lý toàn bộ logic và chức năng.
+- PyQt6: Xây dựng giao diện người dùng.
+- Qt Designer: Thiết kế giao diện bằng các file `.ui` (XML).
+
+## 2. Cấu trúc thư mục
+
+Tạo cấu trúc dự án như sau:
+
+```text
+project/
+│
+├── images/
+│   └── (Chứa toàn bộ hình ảnh sử dụng trong ứng dụng)
+│
+├── ui/
+│   ├── signup.ui
+│   ├── login.ui
+│   └── game.ui
+│
+└── main.py
+```
+
+Yêu cầu:
+- Toàn bộ giao diện phải được thiết kế bằng file `.ui`.
+- Toàn bộ xử lý logic được viết trong `main.py`.
+- Không viết code xử lý chức năng trong file `.ui`.
+- Sử dụng `uic.loadUi()` để load giao diện.
+- Tất cả đường dẫn đến file UI và hình ảnh phải sử dụng đường dẫn tương đối phù hợp, tránh lỗi khi chạy ứng dụng từ thư mục khác.
+
+## 3. Yêu cầu giao diện chung
+
+- Thiết kế giao diện hiện đại, thân thiện, sáng tạo, phù hợp với một Game App.
+- Sử dụng màu sắc hài hòa, có điểm nhấn.
+- Các trang phải có phong cách thiết kế đồng bộ.
+- Mỗi trang có một thanh Navbar để chuyển đổi giữa các trang.
+- Sử dụng các button, input, label, checkbox, comboBox phù hợp.
+- Có hiệu ứng hover cơ bản cho button nếu phù hợp.
+- Giao diện có kích thước hợp lý và dễ sử dụng.
+
+## 4. Các trang và chức năng
+
+### A. Trang đăng ký - signup.ui
+
+Thiết kế form đăng ký với các thông tin:
+
+| Trường | Yêu cầu |
+|---|---|
+| Username | Ít nhất 3 ký tự, không được trùng |
+| Email | Đúng định dạng email bằng Regex, không được trùng |
+| Date of Birth | Người dùng phải ít nhất 6 tuổi |
+| Gender | Sử dụng ComboBox |
+| Password | Ít nhất 6 ký tự, có chữ hoa, chữ thường và số |
+| Confirm Password | Phải trùng với Password |
+| Terms and Conditions | Sử dụng Checkbox, bắt buộc phải tick |
+
+Các chức năng:
+- Button Signup: Kiểm tra tất cả thông tin trước khi đăng ký.
+- Button Login: Chuyển sang trang đăng nhập.
+- Nếu đăng ký thành công:
+  + Lưu thông tin người dùng vào danh sách được khai báo trong `main.py`.
+  + Thông báo đăng ký thành công.
+  + Chuyển sang trang Login.
+- Nếu đăng ký thất bại:
+  + Hiển thị QMessageBox thông báo chi tiết lỗi.
+  + Không lưu thông tin người dùng không hợp lệ.
+
+### B. Trang đăng nhập - login.ui
+
+Thiết kế form đăng nhập gồm:
+- Email.
+- Password.
+- Button Login.
+- Button Signup để chuyển sang trang đăng ký.
+
+Chức năng:
+- Kiểm tra email và password với danh sách người dùng đã đăng ký.
+- Nếu thông tin chính xác:
+  + Thông báo đăng nhập thành công.
+  + Chuyển sang trang Game.
+- Nếu thông tin không chính xác:
+  + Hiển thị QMessageBox thông báo lỗi cụ thể.
+- Không cho phép đăng nhập khi thông tin bị bỏ trống.
+
+### C. Trang Game - game.ui
+
+Xây dựng game đoán số (Guess The Number).
+
+**1. Khởi tạo trò chơi**
+- Máy tính tạo một số nguyên ngẫu nhiên trong khoảng do người dùng nhập.
+- Mặc định khoảng số là từ 0 đến 100.
+- Người dùng có thể thay đổi giá trị Min và Max.
+- Kiểm tra dữ liệu đầu vào:
+  + Không được để trống.
+  + Phải là số nguyên.
+  + Min phải nhỏ hơn Max.
+- Có button Start New Game để bắt đầu trò chơi mới.
+
+**2. Chức năng đoán số**
+- Người chơi nhập số dự đoán.
+- Kiểm tra dữ liệu nhập:
+  + Không được để trống.
+  + Phải là số nguyên.
+  + Phải nằm trong khoảng Min và Max.
+- Nếu dữ liệu không hợp lệ, hiển thị QMessageBox thông báo lỗi.
+- Nếu dự đoán sai:
+  + Hiển thị thông báo số bí mật lớn hơn hoặc nhỏ hơn số người chơi vừa nhập.
+- Nếu dự đoán chính xác:
+  + Hiển thị thông báo chiến thắng.
+  + Hiển thị tổng số lần đoán.
+  + Cho phép bắt đầu trò chơi mới.
+
+**3. Giao diện Game**
+- Hiển thị khoảng số hiện tại.
+- Hiển thị số lần đoán.
+- Hiển thị thông báo kết quả sau mỗi lần đoán.
+- Thiết kế trực quan, tạo cảm giác như một trò chơi thực tế.
+
+## 5. Yêu cầu lập trình trong main.py
+
+- Mỗi giao diện tương ứng với một class:
+  + `SignupWindow`
+  + `LoginWindow`
+  + `GameWindow`
+- Mỗi class sử dụng `uic.loadUi()` để load file giao diện tương ứng.
+- Xây dựng class `MainWindow` hoặc cơ chế quản lý phù hợp để điều hướng giữa các trang.
+- Khai báo danh sách người dùng trong `main.py` để lưu thông tin đăng ký trong thời gian ứng dụng đang chạy.
+- Kết nối các sự kiện button bằng Signal và Slot.
+- Tách các hàm xử lý thành từng chức năng riêng biệt.
+- Kiểm tra dữ liệu đầu vào trước khi thực hiện xử lý.
+- Sử dụng QMessageBox để thông báo lỗi và kết quả.
+- Đặt tên biến, hàm rõ ràng, dễ hiểu.
+- Code đơn giản, dễ đọc, phù hợp với người mới học Python và PyQt6.
+- Có comment giải thích các đoạn code quan trọng.
+- Tránh sử dụng các kỹ thuật lập trình quá phức tạp.
+
+## 6. Yêu cầu hoàn thiện dự án
+
+1. Tự động tạo tất cả folder và file cần thiết trong thư mục hiện tại.
+2. Viết đầy đủ nội dung cho tất cả file `.ui`.
+3. Viết đầy đủ code xử lý trong `main.py`.
+4. Đảm bảo các button và chức năng hoạt động chính xác.
+5. Đảm bảo có thể chuyển đổi qua lại giữa các trang.
+6. Đảm bảo ứng dụng không bị crash khi người dùng nhập dữ liệu không hợp lệ.
+7. Kiểm tra lại toàn bộ đường dẫn, tên widget và kết nối Signal/Slot.
+8. Đảm bảo có thể chạy ứng dụng bằng lệnh:
+
+```bash
+python main.py
+```
+
+9. Không chỉ đưa ra ví dụ minh họa hoặc code từng phần. Hãy trực tiếp tạo toàn bộ file và hoàn thiện ứng dụng trong workspace hiện tại.
+
+**Hãy bắt đầu bằng việc tạo cấu trúc thư mục, sau đó xây dựng lần lượt các file giao diện và cuối cùng hoàn thiện main.py.**
