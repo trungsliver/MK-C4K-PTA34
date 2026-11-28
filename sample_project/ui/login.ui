@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>LoginWindow</class>
+ <widget class="QMainWindow" name="LoginWindow">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>900</width><height>680</height></rect></property>
+  <property name="windowTitle"><string>Arcade Hub - Log In</string></property>
+  <widget class="QWidget" name="centralwidget">
+   <property name="styleSheet"><string notr="true">QWidget#centralwidget { background: #101629; color: #eef2ff; } QLabel { color: #eef2ff; } QLineEdit { background: #1b2540; border: 1px solid #354365; border-radius: 8px; padding: 10px; color: #f5f7ff; } QLineEdit:focus { border: 1px solid #9a83ff; } QPushButton { background: #7557f6; color: white; border: none; border-radius: 9px; padding: 11px 18px; font-weight: bold; } QPushButton:hover { background: #8d75ff; } QPushButton#button_signup { background: transparent; border: 1px solid #526080; } QPushButton#button_signup:hover { background: #202b49; }</string></property>
+   <layout class="QVBoxLayout" name="rootLayout">
+    <property name="leftMargin"><number>48</number></property><property name="topMargin"><number>24</number></property><property name="rightMargin"><number>48</number></property><property name="bottomMargin"><number>32</number></property><property name="spacing"><number>16</number></property>
+    <item>
+     <layout class="QHBoxLayout" name="navbarLayout">
+      <item><widget class="QLabel" name="label_brand"><property name="text"><string>✦ ARCADE HUB</string></property><property name="styleSheet"><string notr="true">font-size: 19px; font-weight: bold; color: #a997ff;</string></property></widget></item>
+      <item><spacer name="navSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+      <item><widget class="QLabel" name="label_nav_hint"><property name="text"><string>New to Arcade Hub?</string></property><property name="styleSheet"><string notr="true">color: #aab4cf;</string></property></widget></item>
+      <item><widget class="QPushButton" name="button_signup"><property name="text"><string>Sign up</string></property></widget></item>
+     </layout>
+    </item>
+    <item><spacer name="topSpacer"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>35</height></size></property></spacer></item>
+    <item>
+     <layout class="QVBoxLayout" name="formLayout">
+      <property name="leftMargin"><number>190</number></property><property name="rightMargin"><number>190</number></property><property name="spacing"><number>16</number></property>
+      <item><widget class="QLabel" name="label_eyebrow"><property name="text"><string>WELCOME BACK</string></property><property name="styleSheet"><string notr="true">font-size: 12px; font-weight: bold; color: #a997ff; letter-spacing: 2px;</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget></item>
+      <item><widget class="QLabel" name="label_title"><property name="text"><string>Ready to play?</string></property><property name="styleSheet"><string notr="true">font-size: 32px; font-weight: bold;</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget></item>
+      <item><widget class="QLabel" name="label_subtitle"><property name="text"><string>Log in to continue to your next challenge.</string></property><property name="styleSheet"><string notr="true">font-size: 14px; color: #aab4cf;</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget></item>
+      <item><spacer name="formSpacer"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>24</height></size></property></spacer></item>
+      <item><widget class="QLineEdit" name="input_email"><property name="minimumSize"><size><width>0</width><height>48</height></size></property><property name="placeholderText"><string>Email address</string></property></widget></item>
+      <item><widget class="QLineEdit" name="input_password"><property name="minimumSize"><size><width>0</width><height>48</height></size></property><property name="echoMode"><enum>QLineEdit::Password</enum></property><property name="placeholderText"><string>Password</string></property></widget></item>
+      <item><widget class="QPushButton" name="button_login"><property name="minimumSize"><size><width>0</width><height>50</height></size></property><property name="text"><string>Log in</string></property></widget></item>
+     </layout>
+    </item>
+    <item><spacer name="bottomSpacer"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>35</height></size></property></spacer></item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
