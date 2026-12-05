@@ -1,0 +1,38 @@
+Thứ tự thuyết trình PTA34
+
+1. Gia Linh: Flash card
+- Tạo thẻ từ vựng và ý nghĩa.
+- Lật thẻ để xem đáp án.
+- Phân loại từ vựng theo chủ đề.
+- Tính số từ đã học và chưa học.
+
+2. Châu Anh: App ghi chú
+
+3. Khải Linh: Calculator + Converter
+- 2 file ui: calculator.ui, converter.ui
+- Chức năng:
+    + calculator: tính toán cơ bản, xử lý lỗi phép tính (sai cú pháp, lỗi cho 0), lịch sử phép tính trong phiên làm việc
+    + converter: chuyển đổi tiền tệ, độ dài, cân nặng, nhiệt độ
+
+4. Đức Huy: Game Hub
+- Game lật thẻ
+- Game Đoán số
+- Đăng ký - đăng nhập
+
+5. Tuấn Phong: Quiz game
+- 3 file ui: 
+    + Người chơi nhập tên, hiển thị bảng xếp hạng
+    + Chọn chủ đề các câu hỏi (toán học, tiếng anh, lịch sử, khoa học,...)
+    + Chơi game
+- 4 file câu hỏi theo 4 chủ đề (mỗi file 20 câu hỏi): 
+- Chức năng:
+    + lưu thành tích của người Chơi
+    + chọn chủ đề
+    + random 10 câu hỏi trong file câu hỏi theo chủ đề (20 câu, không trùng lặp)
+
+----------------------------------------------
+Tên folder: [TenLop]_[HoTen]_SPCK
+Ví dụ: PTA34_DucTrung_SPCK
+    - folder images
+    - folder ui
+    - file main.py
